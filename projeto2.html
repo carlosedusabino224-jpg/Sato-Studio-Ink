@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sato Studio Ink</title>
+    <link rel="stylesheet" href="projeto2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="main">
+
+   
+    <div class="navbar">
+        <h2 class="logo">Sato Studio Ink</h2>
+
+        <ul class="menu">
+            <li><a href="#">Portifolio</a></li>
+            <li><a href="#">Contato</a></li>
+            <li><a href="#">Agendamento</a></li>
+            <li><a href="#">Localização</a></li>
+            <li><a href="#">Estilos</a></li>
+        </ul>
+    </div>
+
+    
+    <div class="text-box">
+        <h1>Seja bem vindo(a)!</h1>
+        <p>
+            Se você chegou aqui é porque quer tatuar com a Erika 🖤<br><br>
+            Esse formulário foi criado para agilizar os orçamentos e agendamentos.
+            Preencha tudo com atenção.<br><br>
+            Você será atendido por ordem de envio e receberá retorno em até 5 dias úteis.
+        </p>
+    </div>
+
+   
+    <div class="form-box">
+        <form id="form-agendamento">
+
+        <label>Nome</label>
+        <input type="text" id="nome" required>
+
+        <label>Whatsapp</label>
+        <input type="text" id="whatsapp" required>
+
+        <label>Dia Desejado</label>
+        <input type="date" id="data" required>
+
+        <label>Horário desejado</label>
+        <input type="time" id="hora" required>
+
+        <label>Tamanho (cm)</label>
+        <input type="number" id="tamanho" required>
+
+        <label>Cor:</label>
+        <select id="cor" required>
+        <option disabled selected>Selecione...</option>
+        <option>Preto</option>
+        <option>Colorido</option>
+        </select>
+
+        <label>Tipo da tatuagem:</label>
+        <select id="tipo" required>
+        <option value="" disabled selected>Selecione...</option>
+        <option value="Anime">Anime</option>
+        <option value="Realismo">Realismo</option>
+        <option value="Fine Line">Fine Line</option>
+        <option value="Black Work">Black Work</option>
+        <option value="Old School">Old School</option>
+        <option value="Lettering">Lettering</option>
+        <option value="Neo Tradicional">Neo Tradicional</option>
+        </select>
+        <button type="submit">Agendar</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const form = document.getElementById("form-agendamento");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const nome = document.getElementById("nome").value;
+        const whatsapp = document.getElementById("whatsapp").value;
+        const data = document.getElementById("data").value;
+        const hora = document.getElementById("hora").value;
+        const tamanho = document.getElementById("tamanho").value;
+        const cor = document.getElementById("cor").value;
+        const tipo = document.getElementById("tipo").value;
+
+        const mensagem = `Olá, fiz um agendamento no site!
+
+Nome: ${nome}
+WhatsApp: ${whatsapp}
+Data: ${data}
+Horário: ${hora}
+Tamanho: ${tamanho}cm
+Cor: ${cor}
+Tipo: ${tipo}`;
+
+        const telefone = "5519989971599";
+
+        const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+
+        window.open(url, "_blank");
+    });
+
+});
+</script>
+</body>
+</html>
